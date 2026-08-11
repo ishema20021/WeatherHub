@@ -1,10 +1,15 @@
 .weather-result-card {
   background: #0c2a4a;
-  border-radius: 12px;
+  border-radius: 24px;
   padding: 40px 48px;
   max-width: 100%;
   color: white;
   font-family: Arial, sans-serif;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.5s ease-in-out;
 }
 
 .city-name {
@@ -13,6 +18,7 @@
   text-align: center;
   margin: 0 0 12px 0;
 }
+
 .time-label {
   font-size: 12px;
   color: #9c9a92;
@@ -66,6 +72,7 @@
   font-weight: 600;
   color: #6db3f2;
 }
+
 .right-column {
   display: flex;
   flex-direction: column;

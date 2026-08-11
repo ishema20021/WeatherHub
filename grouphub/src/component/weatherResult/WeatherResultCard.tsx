@@ -1,4 +1,5 @@
 import './WeatherResultCard.css';
+import { getWeatherBackground } from '../../services/weatherBackground';
 
 export interface WeatherData {
     city: string;
@@ -12,6 +13,8 @@ export interface WeatherData {
     high: number;
     low: number;
     timeString: string;
+    isDay?: boolean;
+    weatherCode?: number;
 }
 
 const sampleData: WeatherData = {
@@ -26,17 +29,24 @@ const sampleData: WeatherData = {
     high: 27,
     low: 18,
     timeString: '12:00 PM',
+    isDay: true,
+    weatherCode: 0,
 };
 
 function WeatherResultCard({ data = sampleData }: { data?: WeatherData }) {
+    const bgUrl = getWeatherBackground(data.weatherCode ?? 0, data.isDay ?? true);
+    const cardStyle = {
+        backgroundImage: `linear-gradient(rgba(12, 42, 74, 0.55), rgba(12, 42, 74, 0.75)), url(${bgUrl})`,
+    };
+
     return (
-        <div className="weather-result-card">
+        <div className="weather-result-card" style={cardStyle}>
             <h2 className="city-name">{data.city}, {data.country}</h2>
             <p className="time-label">As of {data.timeString}</p>
 
             <div className="main-row">
                 <p className="temperature">{Math.round(data.temperature)}°C</p>
-                
+
                 <div className="right-column">
                     <div className="condition">
                         <span className="condition-icon" role="img" aria-label={data.conditionText}>

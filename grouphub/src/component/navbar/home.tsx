@@ -10,6 +10,7 @@ import {
 } from '../../services/weatherApi'
 import { FiSearch, FiX, FiMapPin, FiStar, FiCompass, FiNavigation } from 'react-icons/fi'
 import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri'
+import { getWeatherBackground } from '../../services/weatherBackground'
 
 const tabs = ['Today', 'Hourly', '10 Day', 'Monthly']
 
@@ -28,7 +29,7 @@ function Home() {
   const [activeLocation, setActiveLocation] = useState<GeocodingResult>(defaultLocation)
   const [weatherData, setWeatherData] = useState<WeatherData | null>(null)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
-  
+
   const [isSearching, setIsSearching] = useState(false)
   const [isFetchingWeather, setIsFetchingWeather] = useState(false)
   const [searchError, setSearchError] = useState<string | null>(null)
@@ -70,7 +71,7 @@ function Home() {
       try {
         const data = await getWeatherForecast(activeLocation.latitude, activeLocation.longitude)
         const condition = getWeatherCondition(data.current.weather_code, data.current.is_day === 1)
-        
+
         const highTemp = data.daily?.temperature_2m_max?.[0] ?? data.current.temperature_2m
         const lowTemp = data.daily?.temperature_2m_min?.[0] ?? data.current.temperature_2m
         const now = new Date()
@@ -88,6 +89,8 @@ function Home() {
           high: highTemp,
           low: lowTemp,
           timeString: formattedTime,
+          isDay: data.current.is_day === 1,
+          weatherCode: data.current.weather_code,
         })
       } catch (err) {
         setWeatherError('Failed to load weather data.')
@@ -99,8 +102,13 @@ function Home() {
     fetchWeather()
   }, [activeLocation])
 
+  const appBgUrl = getWeatherBackground(weatherData?.weatherCode ?? 0, weatherData?.isDay ?? true)
+  const appStyle = {
+    backgroundImage: `linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.6)), url(${appBgUrl})`,
+  }
+
   return (
-    <main className="weather-app">
+    <main className="weather-app" style={appStyle}>
       <div className="weather-panel">
         <header className="weather-header">
           <div className="location-select">
@@ -200,7 +208,7 @@ function Home() {
               </div>
             )}
           </div>
-          
+
           <nav className="weather-tabs">
             {tabs.map((tab) => (
               <button
@@ -251,7 +259,7 @@ function Home() {
                 <Map lat={activeLocation.latitude} lng={activeLocation.longitude} />
               </div>
             )}
-            
+
             {activeTab !== 'Today' && (
               <div style={{ padding: '24px 0', textAlign: 'center', color: '#627d98' }}>
                 {activeTab} view is not implemented yet.
