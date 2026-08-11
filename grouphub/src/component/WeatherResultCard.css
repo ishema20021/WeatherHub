@@ -1,0 +1,45 @@
+.weather-result-card {
+  background: #0c2a4a;
+  border-radius: 12px;
+  padding: 24px 28px;
+  max-width: 400px;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.city-name {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0 0 16px 0;
+}
+
+.main-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.temperature {
+  font-size: 48px;
+  font-weight: 700;
+  margin: 0;
+  color: #6db3f2;
+}
+
+.humidity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.humidity-label {
+  font-size: 12px;
+  color: #9c9a92;
+  margin-bottom: 4px;
+}
+
+.humidity-value {
+  font-size: 20px;
+  font-weight: 500;
+  color: #6db3f2;
+}
