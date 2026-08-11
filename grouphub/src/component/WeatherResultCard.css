@@ -1,45 +1,91 @@
 .weather-result-card {
   background: #0c2a4a;
   border-radius: 12px;
-  padding: 24px 28px;
-  max-width: 400px;
+  padding: 28px 32px;
+  max-width: 480px;
   color: white;
   font-family: Arial, sans-serif;
 }
 
 .city-name {
   font-size: 18px;
-  font-weight: 500;
-  margin: 0 0 16px 0;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 12px 0;
+}
+.time-label {
+  font-size: 12px;
+  color: #9c9a92;
+  text-align: center;
+  margin: 0 0 12px 0;
 }
 
 .main-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
 }
 
 .temperature {
-  font-size: 48px;
+  font-size: 56px;
   font-weight: 700;
   margin: 0;
   color: #6db3f2;
 }
 
-.humidity {
+
+.details-row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #cfd8e3;
+  margin-top: 48px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.details-row .divider {
+  color: #4a6a8a;
+}
+
+.humidity-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
 }
 
 .humidity-label {
-  font-size: 12px;
   color: #9c9a92;
-  margin-bottom: 4px;
 }
 
 .humidity-value {
-  font-size: 20px;
-  font-weight: 500;
+  font-weight: 600;
   color: #6db3f2;
+}
+.right-column {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.condition {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.condition-icon {
+  font-size: 28px;
+}
+
+.condition-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #e8eef5;
 }
