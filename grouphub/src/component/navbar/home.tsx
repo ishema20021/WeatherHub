@@ -68,6 +68,11 @@ function Home() {
         const data = await getWeatherForecast(activeLocation.latitude, activeLocation.longitude)
         const condition = getWeatherCondition(data.current.weather_code, data.current.is_day === 1)
         
+        const highTemp = data.daily?.temperature_2m_max?.[0] ?? data.current.temperature_2m
+        const lowTemp = data.daily?.temperature_2m_min?.[0] ?? data.current.temperature_2m
+        const now = new Date()
+        const formattedTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+
         setWeatherData({
           city: activeLocation.name,
           country: activeLocation.country || '',
@@ -77,6 +82,9 @@ function Home() {
           feelsLike: data.current.apparent_temperature,
           humidity: data.current.relative_humidity_2m,
           windSpeed: data.current.wind_speed_10m,
+          high: highTemp,
+          low: lowTemp,
+          timeString: formattedTime,
         })
       } catch (err) {
         setWeatherError('Failed to load weather data.')

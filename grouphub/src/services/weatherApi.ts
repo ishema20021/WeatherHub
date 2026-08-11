@@ -23,10 +23,17 @@ export interface ForecastCurrent {
   wind_speed_10m: number
 }
 
+export interface ForecastDaily {
+  time: string[]
+  temperature_2m_max: number[]
+  temperature_2m_min: number[]
+}
+
 export interface ForecastResponse {
   latitude: number
   longitude: number
   current: ForecastCurrent
+  daily?: ForecastDaily
 }
 
 export interface WeatherCondition {
@@ -105,7 +112,7 @@ export async function searchLocations(query: string): Promise<GeocodingResult[]>
  * Fetches current weather forecast data using the Open-Meteo Forecast API.
  */
 export async function getWeatherForecast(lat: number, lng: number): Promise<ForecastResponse> {
-  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m`
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto`
   const response = await fetch(url)
   if (!response.ok) {
     throw new Error('Failed to fetch weather forecast data')
