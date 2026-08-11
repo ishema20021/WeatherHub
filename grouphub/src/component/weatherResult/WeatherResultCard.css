@@ -1,8 +1,8 @@
 .weather-result-card {
   background: #0c2a4a;
   border-radius: 12px;
-  padding: 28px 32px;
-  max-width: 480px;
+  padding: 40px 48px;
+  max-width: 100%;
   color: white;
   font-family: Arial, sans-serif;
 }

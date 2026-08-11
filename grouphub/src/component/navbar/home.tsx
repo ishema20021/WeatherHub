@@ -8,6 +8,8 @@ import {
   getWeatherCondition,
   type GeocodingResult,
 } from '../../services/weatherApi'
+import { FiSearch, FiX, FiMapPin, FiStar, FiCompass, FiNavigation } from 'react-icons/fi'
+import { RiArrowDownSLine, RiArrowUpSLine } from 'react-icons/ri'
 
 const tabs = ['Today', 'Hourly', '10 Day', 'Monthly']
 
@@ -25,6 +27,7 @@ function Home() {
   const [searchResults, setSearchResults] = useState<GeocodingResult[]>([])
   const [activeLocation, setActiveLocation] = useState<GeocodingResult>(defaultLocation)
   const [weatherData, setWeatherData] = useState<WeatherData | null>(null)
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   
   const [isSearching, setIsSearching] = useState(false)
   const [isFetchingWeather, setIsFetchingWeather] = useState(false)
@@ -101,8 +104,103 @@ function Home() {
       <div className="weather-panel">
         <header className="weather-header">
           <div className="location-select">
-            <button className="location-button"> {activeLocation.name}</button>
+            <button className="location-button" onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
+              {activeLocation.name} {isDropdownOpen ? <RiArrowUpSLine size={18} /> : <RiArrowDownSLine size={18} />}
+            </button>            {isDropdownOpen && (
+              <div className="location-dropdown">
+                <section className="search-card">
+                  <div className="search-input-wrapper">
+                    <span className="search-icon-fi"><FiSearch /></span>
+                    <input
+                      className="search-input"
+                      type="text"
+                      placeholder="Search for a location"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                    {searchQuery && (
+                      <button className="search-clear-btn" onClick={() => {
+                        setSearchQuery('')
+                        setSearchResults([])
+                        setSearchError(null)
+                      }}>
+                        <FiX />
+                      </button>
+                    )}
+                  </div>
+
+                  {isSearching && (
+                    <div style={{ padding: '12px 16px', fontSize: '14px', color: '#627d98' }}>
+                      Searching...
+                    </div>
+                  )}
+
+                  {searchError && (
+                    <div style={{ padding: '12px 16px', fontSize: '14px', color: '#d32f2f' }}>
+                      {searchError}
+                    </div>
+                  )}
+                </section>
+
+                {searchQuery.trim() === '' ? (
+                  <section className="places-card">
+                    <div className="places-header">
+                      <span className="places-title">My Places</span>
+                    </div>
+
+                    <article className="place-item">
+                      <div className="place-info">
+                        <div className="place-icon-container">
+                          <span className="place-emoji">{weatherData?.conditionIcon || '☀️'}</span>
+                          <span className="place-temp">
+                            {weatherData ? `${Math.round(weatherData.temperature)}°` : '--°'}
+                          </span>
+                        </div>
+                        <div className="place-meta">
+                          <h2 className="place-name">{activeLocation.name}</h2>
+                          <p className="place-subtitle">
+                            <FiCompass className="place-compass-icon" /> Improve location precision
+                          </p>
+                        </div>
+                      </div>
+                      <FiNavigation className="place-navigation-icon" />
+                    </article>
+                  </section>
+                ) : (
+                  searchResults.length > 0 && (
+                    <div className="search-results-container">
+                      {searchResults.map((loc) => (
+                        <div
+                          key={loc.id}
+                          onClick={() => {
+                            setActiveLocation(loc)
+                            setSearchQuery('')
+                            setSearchResults([])
+                            setIsDropdownOpen(false)
+                          }}
+                          className="search-result-row"
+                        >
+                          <span className="result-pin-icon"><FiMapPin /></span>
+                          <div className="result-details">
+                            <span className="result-name">{loc.name}</span>
+                            <span className="result-sub">
+                              {loc.admin1 ? `${loc.admin1}, ` : ''}{loc.country || ''}
+                            </span>
+                          </div>
+                          <span className="result-star-icon" onClick={(e) => {
+                            e.stopPropagation()
+                          }}>
+                            <FiStar />
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )
+                )}
+              </div>
+            )}
           </div>
+          
           <nav className="weather-tabs">
             {tabs.map((tab) => (
               <button
@@ -115,73 +213,6 @@ function Home() {
             ))}
           </nav>
         </header>
-
-        <section className="search-card" style={{ position: 'relative' }}>
-          <div className="search-input-wrapper">
-            <span className="search-icon"></span>
-            <input
-              className="search-input"
-              type="text"
-              placeholder="Search for a location"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-          </div>
-
-          {isSearching && (
-            <div style={{ padding: '8px 12px', fontSize: '14px', color: '#627d98' }}>
-              Searching...
-            </div>
-          )}
-
-          {searchError && (
-            <div style={{ padding: '8px 12px', fontSize: '14px', color: '#d32f2f' }}>
-              {searchError}
-            </div>
-          )}
-
-          {searchResults.length > 0 && (
-            <ul
-              style={{
-                position: 'absolute',
-                top: '100%',
-                left: 0,
-                right: 0,
-                zIndex: 10,
-                background: '#ffffff',
-                border: '1px solid #d9e2ec',
-                borderRadius: '16px',
-                padding: '8px 0',
-                margin: '4px 0 0 0',
-                listStyle: 'none',
-                boxShadow: '0 8px 24px rgba(16, 42, 67, 0.1)',
-                maxHeight: '200px',
-                overflowY: 'auto',
-              }}
-            >
-              {searchResults.map((loc) => (
-                <li
-                  key={loc.id}
-                  onClick={() => {
-                    setActiveLocation(loc)
-                    setSearchQuery('')
-                    setSearchResults([])
-                  }}
-                  style={{
-                    padding: '10px 16px',
-                    cursor: 'pointer',
-                    fontSize: '14px',
-                    borderBottom: '1px solid #f1f7ff',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.background = '#f1f7ff')}
-                  onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
-                >
-                  <strong>{loc.name}</strong>, {loc.country || ''} {loc.admin1 ? `(${loc.admin1})` : ''}
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
 
         {isFetchingWeather && (
           <div style={{ textAlign: 'center', padding: '24px 0', color: '#2f80ed', fontWeight: 600 }}>
@@ -199,6 +230,23 @@ function Home() {
           <>
             {activeTab === 'Today' && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', marginTop: '20px' }}>
+                <div className="weather-result-header">
+                  <h1 className="weather-title">{activeLocation.name} Weather</h1>
+                  <div className="weather-location-meta">
+                    <FiMapPin className="weather-pin-icon" />
+                    <span>
+                      {activeLocation.name}
+                      {activeLocation.admin1 ? `, ${activeLocation.admin1}` : ''}
+                      {activeLocation.country ? `, ${activeLocation.country}` : ''}
+                      {' · '}
+                      As of {weatherData?.timeString} {(() => {
+                        const offsetMin = -new Date().getTimezoneOffset();
+                        const offsetHrs = Math.floor(offsetMin / 60);
+                        return `GMT${offsetHrs >= 0 ? '+' : ''}${offsetHrs}`;
+                      })()}
+                    </span>
+                  </div>
+                </div>
                 <WeatherResultCard data={weatherData} />
                 <Map lat={activeLocation.latitude} lng={activeLocation.longitude} />
               </div>
@@ -211,25 +259,6 @@ function Home() {
             )}
           </>
         )}
-
-        <section className="places-card" style={{ marginTop: '20px' }}>
-          <div className="places-header">
-            <span className="places-title">My Places</span>
-          </div>
-
-          <article className="place-item">
-            <div className="place-info">
-              <div className="place-icon">{weatherData?.conditionIcon || '☀️'}</div>
-              <div>
-                <h2 className="place-name">{activeLocation.name}</h2>
-                <p className="place-subtitle">{weatherData?.conditionText || 'Improve location precision'}</p>
-              </div>
-            </div>
-            <div className="place-temp">
-              {weatherData ? `${Math.round(weatherData.temperature)}°C` : '--'}
-            </div>
-          </article>
-        </section>
       </div>
     </main>
   )
