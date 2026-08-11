@@ -1,10 +1,18 @@
-import WeatherResultCard from './component/WeatherResultCard';
+import Navbar from './component/navbar/home';
+import Map from './component/map/map';
+import WeatherResultCard from './component/weatherResult/WeatherResultCard';
 import './App.css';
 
 function App() {
   return (
-    <div style={{ padding: '40px' }}>
-      <WeatherResultCard />
+    <div className="app-shell">
+      <Navbar />
+      <main className="app-main">
+        <div className="app-content">
+          <Map />
+          <WeatherResultCard />
+        </div>
+      </main>
     </div>
   );
 }
